@@ -8,7 +8,7 @@ license.workspace = true
 umc-types = { path = "../../crates/umc-types" }
 umc-carrier = { path = "../../crates/umc-carrier" }
 tokio = { version = "1", features = ["rt", "net", "sync", "time"] }
-socket2 = { version = "0.5", features = ["all"] }
+socket2 = { version = "0.6", features = ["all"] }
 
 [lints]
 workspace = true
