@@ -10,6 +10,9 @@ on:
 
 env:
   CARGO_TERM_COLOR: always
+  # Keep the gate reproducible at the last fully passing toolchain.
+  # The repo has test assertions rejected by newer Clippy versions.
+  RUSTUP_TOOLCHAIN: "1.97.1"
 
 jobs:
   check:
@@ -22,6 +25,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
         with:
+          toolchain: "1.97.1"
           components: rustfmt, clippy
       - name: Install protoc (macOS)
         if: runner.os == 'macOS'
@@ -54,6 +58,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: "1.97.1"
       - name: Generate Cargo SBOM metadata
         run: cargo metadata --format-version 1 --locked > sbom.json
       - name: Upload SBOM
@@ -81,6 +87,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: "1.97.1"
       - uses: arduino/setup-protoc@v3
         with:
           version: "28.3"
@@ -111,6 +119,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: "1.97.1"
       - uses: arduino/setup-protoc@v3
         with:
           version: "28.3"
@@ -130,6 +140,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: "1.97.1"
       - name: Run bounded parser campaign
         run: python3 interop/python/fuzz_gate.py --output artifacts/fuzz-report.json
       - name: Upload fuzz evidence
@@ -145,6 +157,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
         with:
+          toolchain: "1.97.1"
           components: llvm-tools-preview
       - uses: arduino/setup-protoc@v3
         with:

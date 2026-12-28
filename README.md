@@ -80,6 +80,15 @@ protocol, routing, session, transport, security, storage, and SDK behavior.
 Additional integration, property-based, fuzz-smoke, binding, carrier-
 interoperability, and operational checks run through the repository workflows.
 
+The main CI workflow uses Rust 1.97.1, the last fully passing toolchain for
+the 0.2.3 source baseline. Newer Clippy versions introduced an assertion-style
+lint that breaks this baseline under `-D warnings`. The pinned workflow keeps
+all warnings fatal and does not change the separate edition matrix. Reproduce
+its Rust checks with `cargo +1.97.1 fmt --all --check`,
+`cargo +1.97.1 clippy --workspace --all-targets -- -D warnings`, and
+`cargo +1.97.1 test --workspace` (install the relevant toolchain components
+and platform prerequisites first).
+
 ## Quick start
 
 Install the CLI and daemon on Unix/macOS:
@@ -271,6 +280,19 @@ remain wire-compatible with the existing UMP/1 mesh:
 
 Additional language bindings are part of this release and live under
 `bindings/typescript`, `bindings/go`, `bindings/kotlin`, and `bindings/swift`.
+
+### Experimental names and application hosting
+
+A local development prototype explores private names, signed name-to-endpoint
+bindings, small plain-text sites, migration between UMC hosts, and resolver
+replication. Earlier loopback experiments used multiple daemon identities on
+one Mac; they are not WAN results. The prototype uses a single trusted local
+registrar, not global DNS, consensus, or a production public registrar.
+
+This work is not included in the 0.2.3 release or the public main branch.
+Before a public preview, the latest changes need a fresh Rust build,
+end-to-end regression runs, and testing across independent hosts and network
+paths. The prototype does not modify system DNS.
 
 ## License
 
